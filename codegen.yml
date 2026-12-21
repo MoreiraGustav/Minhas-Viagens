@@ -1,5 +1,5 @@
 overwrite: true
-schema: "https://api-ca-central-1.graphcms.com/v2/ckloflxosyl5b01xdg6jsb7ie/master"
+schema: "https://api-sa-east-1.hygraph.com/v2/clmj9x0um1l8b01uffpel9w6m/master"
 documents: "src/graphql/queries.ts"
 generates:
   src/graphql/generated/graphql.ts:

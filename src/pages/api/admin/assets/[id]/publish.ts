@@ -31,17 +31,17 @@ async function waitForUpload(id: string) {
       throw error
     }
 
+    // status: ASSET_CREATE_PENDING | ASSET_UPDATE_PENDING | ASSET_UPLOAD_COMPLETE
+    // | ASSET_ERROR_UPLOAD
     const upload = result.asset?.upload
     if (!result.asset) throw new HttpError(404, 'Imagem não encontrada')
-    if (!upload || upload.status !== 'ASSET_CREATED') {
-      if (upload?.error || upload?.status.includes('ERROR')) {
-        throw new HttpError(
-          400,
-          upload.error?.message || 'Falha no upload da imagem'
-        )
-      }
-      return
+    if (upload?.error || upload?.status.includes('ERROR')) {
+      throw new HttpError(
+        400,
+        upload.error?.message || 'Falha no upload da imagem'
+      )
     }
+    if (!upload || !upload.status.endsWith('_PENDING')) return
     await wait(1000)
   }
   throw new HttpError(
