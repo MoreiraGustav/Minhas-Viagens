@@ -2,7 +2,10 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['media.graphassets.com']
+    domains: ['media.graphassets.com'],
+    // novo sistema de assets do Hygraph usa hosts regionais
+    // (ex.: ca-central-1.graphassets.com)
+    remotePatterns: [{ protocol: 'https', hostname: '**.graphassets.com' }]
   }
 }
 
